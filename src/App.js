@@ -1,24 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import MediaVaultHomepagePage from "./pages/MediaVaultHomepage";
+import LoginPage from "./pages/LoginPage";
+import CloudSelectPage from "./pages/CloudSelectPage";
+import DashboardPage from "./pages/DashboardPage";
+import PatientFormPage from "./pages/PatientFormPage";
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<MediaVaultHomepagePage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/cloud-select" element={<CloudSelectPage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/add-patient" element={<PatientFormPage />} />
+
+      </Routes>
+    </BrowserRouter>
   );
 }
 
